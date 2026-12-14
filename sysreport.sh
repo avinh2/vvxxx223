@@ -45,14 +45,23 @@ get_disk_usage() {
     for process in $(ps -e -o comm= | head -5); do
         echo "$process"
     done
+
+    echo ""
+    echo "===== THONG TIN MANG ====="
+    echo "Dia chi IP:"
+    ip -br addr
+
+    echo ""
+    echo "Cac cong dang lang nghe:"
+    ss -tuln
 } > "$OUTPUT"
 
 DISK=$(get_disk_usage)
 
 if [ "$DISK" -gt 80 ]; then
-    echo "CẢNH BÁO: Ổ đĩa sắp đầy (${DISK}%)"
+    echo "CANH BAO: O dia sap day (${DISK}%)"
 else
-    echo "Ổ đĩa ổn định (${DISK}%)"
+    echo "O dia on dinh (${DISK}%)"
 fi
 
 echo "Da tao bao cao tai: $OUTPUT"
